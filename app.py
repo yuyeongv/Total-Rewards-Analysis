@@ -764,7 +764,13 @@ def simulation(sample,split):
 def main():
     authenticate()
     with st.sidebar:
-        st.markdown("## 📊 Total Rewards\n## Analytics")
+        st.markdown("""
+            <div style="text-align: center; font-size: 26px;
+                        font-weight: 700; line-height: 1.2;
+                        color: #FFFFFF; margin-bottom: 12px;">
+                📊 Total Rewards<br>Analytics
+            </div>
+        """, unsafe_allow_html=True)
         st.caption("총보상이론 기반 근로환경 만족도 예측")
         st.divider()
         choice=st.radio("페이지 선택",PAGES,label_visibility="collapsed",key="page_nav")
