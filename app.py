@@ -771,7 +771,7 @@ def main():
                 📊 Total Rewards<br>Analytics
             </div>
         """, unsafe_allow_html=True)
-        st.caption("  총보상이론 기반 근로환경 만족도 예측")
+        st.caption("\t총보상이론 기반 근로환경 만족도 예측")
         st.divider()
         choice=st.radio("페이지 선택",PAGES,label_visibility="collapsed",key="page_nav")
         st.divider()
