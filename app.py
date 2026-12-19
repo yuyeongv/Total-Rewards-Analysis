@@ -633,7 +633,7 @@ def partition(sample,split):
 
 # PAGE 5. 모형 개발 및 재학습
 def training(split):
-    page_title("🧠 예측모형 개발","하이퍼파라미터를 변경하고 같은 학습 버튼으로 재학습합니다.")
+    page_title("🔧 예측모형 개발","하이퍼파라미터를 변경하고 같은 학습 버튼으로 재학습합니다.")
     models=ensure_models(split)
     st.info("기본 모형이 먼저 준비됩니다. 원하는 모형의 설정을 변경해 학습하면 결과 비교 및 시뮬레이션에 반영됩니다.")
     for tab,name in zip(st.tabs(MODEL_NAMES),MODEL_NAMES):
