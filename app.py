@@ -832,10 +832,7 @@ def simulation(sample,split):
     decreases=result[result["변화량(%p)"]< -1e-8]
     increases=result[result["변화량(%p)"]> 1e-8]
     no_change=len(result)-len(decreases)-len(increases)
-    st.write(f"불만족 예측 확률이 감소한 모형은 **{len(decreases)}개**, 증가한 모형은 **{len(increases)}개**, "
-             f"변화 없는 모형은 **{no_change}개**입니다.")
-    improved_class=((result["현재 분류"]=="불만족") & (result["개선 분류"]=="만족")).sum()
-    st.write(f"불만족에서 만족으로 분류가 바뀐 모형은 **{improved_class}개**입니다.")
+
     if len(decreases)==3:
         st.info("세 모형 모두 입력된 개선 조건에서 낮은 불만족 예측값을 보였습니다. "
                 "변경한 보상조건 조합을 추가 검토할 수 있습니다.")
@@ -846,7 +843,7 @@ def simulation(sample,split):
         st.info("세 모형의 예측값이 유지되었습니다. 변경 조건이나 분류 규칙의 영향을 검토하세요.")
     else:
         st.info("모형별 예측 변화가 일치하지 않습니다. 이를 개선 효과로 단정하지 말고 다른 조건과 실제 만족도 조사를 함께 검토하세요.")
-    st.warning("5:5 균형 표본에서 학습된 확률이므로 실제 불만족 발생 확률과 동일하지 않습니다. "
+    st.warning("※ 균형 표본에서 학습된 확률이므로 실제 불만족 발생 확률과 동일하지 않습니다. "
                "동일 모형 내 조건별 출력 비교이며, 보상조건 변경의 인과적 효과나 비용 대비 효과를 추정하지 않습니다.")
     # 현재 결과와 입력 조건을 한 파일의 각 모형 행에 저장
     export=result.copy()
