@@ -154,6 +154,12 @@ h1,h2,h3 {{color:{GALAXY};letter-spacing:-.025em;}}
     color: #081F5C !important;
     border-radius: 8px;
 }}
+/* 총보상 분류 카드 디자인 */
+[class*="st-key-reward_card_"] {{
+    background-color: #FFFFFF !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 10px #081F5C08;
+}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -606,9 +612,9 @@ def preprocessing(sample,split):
 # PAGE 4. 변수 선정 및 분할
 def partition(sample,split):
     page_title("📋 변수 선정 및 데이터 분할","총보상이론에 기반해 최종 8개 변수를 선정하고 고정된 8:2 표본으로 분할합니다.")
-    for col,group in zip(st.columns(3),["금전적 보상","일과 삶의 균형","성장 및 비금전적 보상"]):
+    for i, (col, group) in enumerate(zip(st.columns(3), ["금전적 보상", "일과 삶의 균형", "성장 및 비금전적 보상"])):
         with col:
-            with st.container(border=True):
+            with st.container(border=True, key=f"reward_card_{i}"):
                 st.subheader(group)
                 subset=[c for c in SELECTED if GROUPS[c]==group or
                         (group=="성장 및 비금전적 보상" and GROUPS[c] in ["성장 및 개발","비금전적 보상"])]
