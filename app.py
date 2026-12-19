@@ -792,10 +792,9 @@ def scenario_predictions(models,before,after):
     return pd.DataFrame(rows)
 
 def simulation(sample,split):
-    page_title("🧪 시뮬레이션","현재와 개선 보상조건을 입력하여 동일한 모형의 불만족 예측 결과를 비교합니다.")
+    page_title("🧪 시뮬레이션","현재 보상조건과 개선 보상조건에 따른 근로환경 만족도 예측 결과를 비교하여 조직 차원의 보상정책 수립을 지원합니다.")
     models=ensure_models(split)
     st.caption("기본 입력값은 가상의 예시입니다. 개인을 식별하는 정보 없이 보상조건만 입력합니다.")
-    st.caption("현재 보상조건과 개선 보상조건에 따른 근로환경 만족도 예측 결과를 비교하여 조직 차원의 보상정책 수립을 지원합니다.")
     before,after,submitted=scenario_inputs(sample)
     if submitted:
         st.session_state["scenario_inputs"]=(before.copy(),after.copy())
