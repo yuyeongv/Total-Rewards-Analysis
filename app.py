@@ -77,6 +77,22 @@ h1,h2,h3 {{color:{GALAXY};letter-spacing:-.025em;}}
 [data-testid="stTabs"] button[aria-selected="true"] {{color:{PLANET};font-weight:700;}}
 [data-testid="stSidebar"] button {{background:#FFFFFF;color:{GALAXY};border-radius:8px;}}
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {{opacity:.9;}}
+/* 로그아웃 버튼 디자인 */
+[data-testid="stSidebar"] .st-key-logout_btn button {{
+    background-color: #FF0000 !important;
+    border-color: #FF0000 !important;
+    color: #FFFFFF !important;
+}}
+
+[data-testid="stSidebar"] .st-key-logout_btn button p {{
+    color: #FFFFFF !important;
+    font-weight: 600;
+}}
+
+/* 마우스를 올렸을 때 */
+[data-testid="stSidebar"] .st-key-logout_btn button:hover {{
+    background-color: #CC0000 !important;
+}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -802,7 +818,7 @@ def main():
             contents = None
             filename = ""
             st.error("기본 데이터 파일을 찾을 수 없습니다.")
-        if st.button("로그아웃",use_container_width=True):
+        if st.button("로그아웃", use_container_width=True, key="logout_btn"):
             st.session_state.clear()
             st.rerun()
     if contents is None:
