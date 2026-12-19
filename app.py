@@ -133,6 +133,27 @@ h1,h2,h3 {{color:{GALAXY};letter-spacing:-.025em;}}
 [data-testid="stSidebar"] .st-key-logout_btn button:hover {{
     background-color: #CC0000 !important;
 }}
+
+/* 사이드바 파일 업로드 영역 */
+[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {{
+    background-color: #D0E3FF !important;
+    border: 1px dashed #7096D1;
+    border-radius: 8px;
+}}
+
+/* 파일 업로드 영역 내부 글자색 */
+[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] p,
+[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] span,
+[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] small {{
+    color: #081F5C !important;
+}}
+
+/* 파일 업로드 버튼 */
+[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button {{
+    background-color: #FFFFFF !important;
+    color: #081F5C !important;
+    border-radius: 8px;
+}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -840,35 +861,27 @@ def main():
         choice=st.radio("페이지 선택",PAGES,label_visibility="collapsed",key="page_nav")
         st.divider()
         st.markdown("**📁 분석 데이터**")
-        local = locate_csv()
+        uploaded = st.file_uploader(
+            "근로환경조사 원본 CSV 업로드",
+            type="csv",
+            key="kwcs_file"
+        )
 
-        if local:
-            contents = local.read_bytes()
-            filename = local.name
-
-            with st.container(border=True):
-                st.markdown(f"📄 **{filename}**")
-                st.caption("2023년 제7차 근로환경조사")
-
-                st.download_button(
-                    label="⬇️ CSV 다운로드",
-                    data=contents,
-                    file_name=filename,
-                    mime="text/csv",
-                    use_container_width=True,
-                    key="original_data_download"
-                )
+        if uploaded is not None:
+            contents = uploaded.getvalue()
+            filename = uploaded.name
         else:
             contents = None
             filename = ""
-            st.error("기본 데이터 파일을 찾을 수 없습니다.")
         if st.button("로그아웃", use_container_width=True, key="logout_btn"):
             st.session_state.clear()
             st.rerun()
     if contents is None:
-        page_title("Total Rewards Analytics", "총보상이론 기반 근로환경 만족도 예측")
-        st.error("기본 분석 데이터가 등록되어 있지 않습니다.")
-        st.info("사용자는 app.py와 동일한 폴더에 kwcs.csv 파일을 저장해 주세요.")
+        page_title(
+            "Total Rewards Analytics",
+            "총보상이론 기반 근로환경 만족도 예측"
+        )
+        st.info("왼쪽 사이드바에서 2023년 제7차 근로환경조사 원시자료 CSV 파일을 업로드해 주세요.")
         st.stop()
     try:
         with st.spinner("데이터를 준비하는 중입니다…"):
