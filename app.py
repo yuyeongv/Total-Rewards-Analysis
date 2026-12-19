@@ -740,12 +740,15 @@ def performance(split):
         figure(fig,"importance",420)
         show_df(impdf.round(4))
         st.caption("동일한 원본 변수의 더미변수 중요도를 합산했습니다. 중요도는 예측의 기여도이며 인과효과가 아닙니다.")
-    section("📝 결과 해석 및 한계")
-    for metric in ["Accuracy","Recall","F1-score","AUC"]:
-        maximum=test[metric].max()
-        winners=", ".join(test.loc[np.isclose(test[metric],maximum),"Model"])
-        st.write(f"- {metric}: {winners} ({maximum:.4f})")
-    st.caption("개별 성과지표의 비교이며 하나의 최종 모형을 선정하지 않습니다.")
+    with st.expander("📖 모형 성과지표 이해하기"):
+        st.markdown("""
+        - **Accuracy (정확도)**: 전체 근로자 중 만족·불만족 여부를 올바르게 예측한 비율입니다.
+        - **Precision (정밀도)**: 불만족으로 예측한 근로자 중 실제 불만족 근로자의 비율입니다.
+        - **Recall (재현율)**: 실제 불만족 근로자 중 불만족으로 올바르게 예측한 비율입니다.
+        - **F1-score (F1 점수)**: 정밀도와 재현율의 조화평균으로, 두 지표를 균형 있게 평가합니다.
+        - **AUC (ROC 곡선 아래 면적)**: 만족 근로자와 불만족 근로자를 구분하는 능력을 나타내며, 1에 가까울수록 우수합니다.
+        """)
+        st.info("💡 인적자원관리 관점에서 불만족 근로자를 놓치지 않는 것이 중요하다면 Recall을 중점적으로 살펴볼 수 있습니다.")
     st.warning("균형 평가 표본에서 계산한 성능이므로 실제 근로자 모집단의 성능 및 불만족 확률과 다를 수 있습니다. "
                "2023년 횡단면 자료는 인과관계를 입증하지 못합니다.")
 
