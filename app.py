@@ -552,7 +552,7 @@ def partition(sample,split):
 
 # PAGE 5. 모형 개발 및 재학습
 def training(split):
-    page_title("🤖 예측모형 개발","하이퍼파라미터를 변경하고 같은 학습 버튼으로 재학습합니다.")
+    page_title("🧠 예측모형 개발","하이퍼파라미터를 변경하고 같은 학습 버튼으로 재학습합니다.")
     models=ensure_models(split)
     st.info("기본 모형이 먼저 준비됩니다. 원하는 모형의 설정을 변경해 학습하면 결과 비교 및 시뮬레이션에 반영됩니다.")
     for tab,name in zip(st.tabs(MODEL_NAMES),MODEL_NAMES):
@@ -780,25 +780,35 @@ def main():
         choice=st.radio("페이지 선택",PAGES,label_visibility="collapsed",key="page_nav")
         st.divider()
         st.markdown("**📁 분석 데이터**")
-        local=locate_csv()
-        uploaded=st.file_uploader("원본 CSV 변경 / 직접 업로드",type="csv",key="kwcs_file")
-        if uploaded:
-            contents=uploaded.getvalue()
-            filename=uploaded.name
-        elif local:
-            contents=local.read_bytes()
-            filename=local.name
+        local = locate_csv()
+
+        if local:
+            contents = local.read_bytes()
+            filename = local.name
+
+            with st.container(border=True):
+                st.markdown(f"📄 **{filename}**")
+                st.caption("2023년 제7차 근로환경조사")
+
+                st.download_button(
+                    label="⬇️ CSV 다운로드",
+                    data=contents,
+                    file_name=filename,
+                    mime="text/csv",
+                    use_container_width=True,
+                    key="original_data_download"
+                )
         else:
-            contents=None
-            filename=""
+            contents = None
+            filename = ""
+            st.error("기본 데이터 파일을 찾을 수 없습니다.")
         if st.button("로그아웃",use_container_width=True):
             st.session_state.clear()
             st.rerun()
     if contents is None:
-        page_title("Total Rewards Analytics","총보상이론 기반 근로환경 만족도 예측")
-        st.info("왼쪽 사이드바에 제7차(2023년) 근로환경조사 원시자료 CSV를 업로드하거나, app.py와 같은 폴더에 kwcs.csv로 저장하세요.")
-        st.markdown(f"[공식 데이터 출처]({SOURCE})")
-        st.warning("실제 데이터가 제공되기 전에는 예측값을 임의 생성하지 않습니다.")
+        page_title("Total Rewards Analytics", "총보상이론 기반 근로환경 만족도 예측")
+        st.error("기본 분석 데이터가 등록되어 있지 않습니다.")
+        st.info("사용자는 app.py와 동일한 폴더에 kwcs.csv 파일을 저장해 주세요.")
         st.stop()
     try:
         with st.spinner("데이터를 준비하는 중입니다…"):
