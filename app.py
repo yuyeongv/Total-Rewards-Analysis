@@ -615,7 +615,12 @@ def partition(sample,split):
     for i, (col, group) in enumerate(zip(st.columns(3), ["금전적 보상", "일과 삶의 균형", "성장 및 비금전적 보상"])):
         with col:
             with st.container(border=True, key=f"reward_card_{i}"):
-                st.subheader(group)
+                icons = {
+                    "금전적 보상": "💰",
+                    "일과 삶의 균형": "⚖️",
+                    "성장 및 비금전적 보상": "🌱"
+                }
+                st.subheader(f"{icons[group]} {group}")
                 subset=[c for c in SELECTED if GROUPS[c]==group or
                         (group=="성장 및 비금전적 보상" and GROUPS[c] in ["성장 및 개발","비금전적 보상"])]
                 for c in subset: st.write("✓ "+LABELS[c])
