@@ -38,7 +38,7 @@ SAT, DIS = PLANET, VENUS
 MODEL_COLORS = [GALAXY, UNIVERSE, "#A7BADF"]
 CLASS_COLORS = {"만족": SAT, "불만족": DIS}
 PAGES = ["🏠 메인 및 데이터 준비", "🔍 데이터 탐색", "⚙️ 데이터 전처리",
-         "📋 변수 선정 및 분할", "🤖 예측모형 개발", "📈 모형 성능 비교", "🧪 시뮬레이션"]
+         "📋 변수 선정 및 분할", "🔧 예측모형 개발", "📈 모형 성능 비교", "🧪 시뮬레이션"]
 MODEL_NAMES = ["Logistic Regression", "Decision Tree", "MLP"]
 METRICS = ["Accuracy", "Precision", "Recall", "F1-score", "AUC"]
 SOURCE = "https://oshri.kosha.or.kr/oshri/researchField/workingEnvironmentSurvey.do"
