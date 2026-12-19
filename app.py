@@ -85,22 +85,37 @@ h1,h2,h3 {{color:{GALAXY};letter-spacing:-.025em;}}
     font-weight: 600;
 }}
 
+/* 사이드바 버튼 텍스트 색상 */
+[data-testid="stSidebar"] button,
+[data-testid="stSidebar"] button p,
+[data-testid="stSidebar"] button span {{
+    color: #081F5C !important;
+    font-weight: 600;
+}}
+
 /* 사이드바 버튼 배경색 */
 [data-testid="stSidebar"] button {{
     background-color: #FFFFFF !important;
     border: 1px solid #D0E3FF;
+    border-radius: 8px;
 }}
 
 /* 사이드바 상태 표시 박스 */
-[data-testid="stSidebar"] [data-testid="stAlert"] {{
+[data-testid="stSidebar"] [data-testid="stAlert"],
+[data-testid="stSidebar"] [data-testid="stAlertContainer"],
+[data-testid="stSidebar"] [data-testid="stAlert"] [data-baseweb="notification"] {{
     background-color: #D0E3FF !important;
+    border-radius: 8px !important;
+    overflow: hidden;
 }}
 
-/* 사이드바 상태 표시 텍스트 색상 */
+/* 사이드바 상태 표시 텍스트 색상 및 정렬 */
 [data-testid="stSidebar"] [data-testid="stAlert"] p {{
     color: #081F5C !important;
     font-weight: 600;
+    text-align: center;
 }}
+
 /* 로그아웃 버튼 디자인 */
 [data-testid="stSidebar"] .st-key-logout_btn button {{
     background-color: #FF0000 !important;
@@ -108,7 +123,8 @@ h1,h2,h3 {{color:{GALAXY};letter-spacing:-.025em;}}
     color: #FFFFFF !important;
 }}
 
-[data-testid="stSidebar"] .st-key-logout_btn button p {{
+[data-testid="stSidebar"] .st-key-logout_btn button p,
+[data-testid="stSidebar"] .st-key-logout_btn button span {{
     color: #FFFFFF !important;
     font-weight: 600;
 }}
